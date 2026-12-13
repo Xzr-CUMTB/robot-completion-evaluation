@@ -4,7 +4,7 @@ The unit of decision is the first positive declaration on a trial. A later hit m
 
 ## CPU reproduction
 
-Version 1.0.0. The standalone evaluator works with your own trial, query and rule files. To reproduce the supplied study estimates, unpack numeric-v1.0.0.zip alongside the code. Name the checkout GitHub or adjust the commands below. The companion archive is managed separately through Zenodo. Use a fresh Python 3.13.5 environment and run the following from the directory containing GitHub and numeric.
+Version 1.0.0. The standalone evaluator works with your own trial, query and rule files. To reproduce the supplied study estimates, unpack numeric-v1.0.0.zip alongside the code. Name the checkout GitHub or adjust the commands below. Download the [version 1.0.0 trial data](https://doi.org/10.5281/zenodo.25144636) from Zenodo. The 38 MB numeric ZIP is sufficient for the commands below. The motion ZIP contains optional simulation records. Use a fresh Python 3.13.5 environment and run the following from the directory containing GitHub and numeric.
 
     python -m pip install -r GitHub/requirements.txt
     python -B -m unittest discover -s GitHub
