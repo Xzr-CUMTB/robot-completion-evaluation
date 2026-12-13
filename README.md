@@ -1,8 +1,24 @@
-# Evaluating task completion over time
+# Robot completion evaluation
 
-A detector can fire before a task is complete and still find the next interval of success. This evaluator measures the first declaration, subsequent detections and the duration of incorrect indications on the same clock. It uses recorded scores and a binary task reference.
+The unit of decision is the first positive declaration on a trial. A later hit may occur on that same trial. The numerical reconstruction keeps both outcomes and compares a simulated hold against continuation at a shared trigger.
 
-## Running the analysis
+## CPU reproduction
+
+Version 1.0.0. The standalone evaluator works with your own trial, query and rule files. To reproduce the supplied study estimates, unpack numeric-v1.0.0.zip alongside the code. Name the checkout GitHub or adjust the commands below. The companion archive is managed separately through Zenodo. Use a fresh Python 3.13.5 environment and run the following from the directory containing GitHub and numeric.
+
+    python -m pip install -r GitHub/requirements.txt
+    python -B -m unittest discover -s GitHub
+    python -B GitHub/reproduce.py numeric output
+
+The output directory must be new. After dependencies are installed the calculation runs offline. It validates the data manifest, reconstructs the original Tables 2–4, exports the underlying data of Figures 3–15, checks reference alignment and computes the matched estimates. Compare output/estimates.json with expected.json. FVN counts false, valid and absent declarations in that order. The two hold effects use different trigger populations.
+
+See numeric/README.md, fields.csv, table_map.csv and panel_map.csv. The optional motion archive is separate. Numerical reconstruction uses stored scores. Original image rendering and model inference require upstream resources outside this repository.
+
+## Other traces
+
+The standalone evaluator accepts three CSV files in a directory. Run python GitHub/evaluate.py --help for the arguments. The tests illustrate comparison, persistence, response and censoring. Keep each trial separate when summarizing outcomes.
+
+## Standalone evaluator
 
 Use Python 3.10 or later. The implementation uses the standard library. Put the three CSV files below in one input directory and choose a new directory for the results.
 
@@ -37,3 +53,7 @@ A baseline threshold and a second fixed threshold differ in cutoff. Persistence 
 Each decision holds until the next query. Time before the first query is unknown. The last reference sample contributes no duration. False exposure measures the fraction of known negative time with a high indication. Low exposure measures the fraction of known positive time with a low indication. A complete window has both an observed entry and an observed exit. A hit requires a new high query from entry inclusive to exit exclusive.
 
 `summary.csv` groups trials by cohort, task, scorer, schedule, rule and horizon. Horizon labels are rounded to nanoseconds to group clocks with floating-point drift. The false fraction covers all trials. Valid detection divides valid declarations by trials that reached the target. The primary gap, `gap_pp`, subtracts the mean trial-level query false-positive fraction from the overall false fraction and multiplies by 100. Trials without negative queries contribute to the overall false fraction but have no defined query false-positive fraction. The companion `common_gap_pp` restricts both terms to trials with negative queries. Empty numeric fields indicate undefined quantities.
+
+## Terms
+
+The MIT licence applies to this code. See NOTICE.md for dependencies. No model files, image assets or recordings are included.
